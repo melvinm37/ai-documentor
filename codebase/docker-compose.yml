@@ -1,0 +1,76 @@
+version: '3.8'
+
+services:
+  documentation_agent:
+    build:
+      context: ./ai-services/documentation_agent
+      dockerfile: Dockerfile
+    environment:
+      PLANE: documentation
+      LOG_LEVEL: info
+    volumes:
+      - ./planes:/app/planes:ro
+      - ./cdn-assets:/app/cdn-assets
+      - ./logs:/app/logs
+    networks:
+      - documentor-network
+    restart: unless-stopped
+
+  router:
+    build:
+      context: ./services
+      dockerfile: Dockerfile.router
+    environment:
+      LOG_LEVEL: info
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./planes:/app/planes:ro
+      - ./cdn-assets:/app/cdn-assets
+      - ./logs:/app/logs
+    networks:
+      - documentor-network
+    depends_on:
+      - documentation_agent
+    restart: unless-stopped
+
+  gitea:
+    image: gitea/gitea:latest
+    container_name: documentor-gitea
+    environment:
+      - USER_UID=1000
+      - USER_GID=1000
+      - GITEA__database__DB_TYPE=sqlite3
+      - GITEA__database__PATH=/data/gitea/gitea.db
+      - GITEA__server__ROOT_URL=http://localhost:3001/
+      - GITEA__server__HTTP_PORT=3000
+    ports:
+      - "3001:3000"
+      - "2222:22"
+    volumes:
+      - gitea_data:/data
+      - /etc/timezone:/etc/timezone:ro
+      - /etc/localtime:/etc/localtime:ro
+    networks:
+      - documentor-network
+    restart: unless-stopped
+
+  documentor-cdn:
+    image: nginx:alpine
+    container_name: documentor-cdn
+    ports:
+      - "8080:80"
+    volumes:
+      - ./cdn-assets:/usr/share/nginx/html:ro
+      - ./nginx-conf:/etc/nginx/conf.d:ro
+    networks:
+      - documentor-network
+    restart: unless-stopped
+
+networks:
+  documentor-network:
+    driver: bridge
+
+volumes:
+  logs:
+  gitea_data:

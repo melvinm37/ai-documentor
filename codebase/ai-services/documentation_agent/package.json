@@ -1,0 +1,10 @@
+{
+  "name": "documentation-agent",
+  "version": "1.0.0",
+  "description": "Documentation Agent - Generates documentation artifacts across multiple planes",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {}
+}

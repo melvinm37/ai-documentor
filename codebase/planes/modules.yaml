@@ -1,0 +1,8 @@
+name: Module Documentation Plane
+id: modules
+description: Documentation for modules, libraries, and components
+artifacts:
+  - module-overview
+  - module-api
+  - module-examples
+  - module-integration

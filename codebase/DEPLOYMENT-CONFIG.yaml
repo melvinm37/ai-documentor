@@ -1,0 +1,78 @@
+service:
+  name: ai-documentor
+  version: 1.0.0
+  machine: machine-9
+  description: AI Documentation Generation Service
+  scope: documentation
+
+access:
+  - method: agent-cluster
+    description: Via agent cluster intake flow
+  - method: bun-service
+    description: Direct API endpoints
+  - method: gitea
+    description: Documentation versioning and control
+  - method: cdn
+    description: Nginx CDN for artifact serving
+
+cdn:
+  development:
+    path: ./cdn-assets
+    description: Development CDN for generated documentation
+  production:
+    path: /production/cdn/documentation
+    description: Production CDN for published documentation
+  lifecycle:
+    dev_storage: ./cdn-assets
+    nightly_promotion: enabled
+    promotion_time: "23:00"
+    production_path: /production/cdn/documentation
+
+routing:
+  logic: |
+    1. Check production CDN first
+    2. If not found, check development CDN
+    3. If not found, generate on-demand
+  fallback: generate
+
+artifacts:
+  scope:
+    - suite-documentation
+    - app-documentation
+    - module-documentation
+    - feature-documentation
+    - page-documentation
+  types:
+    - markdown
+    - html
+    - pdf
+    - json
+
+planes:
+  - id: suite
+    description: Suite documentation
+    artifacts: suite-overview, suite-architecture, suite-integration
+  - id: app
+    description: Application documentation
+    artifacts: app-overview, app-architecture, app-setup, app-usage, app-api
+  - id: modules
+    description: Module documentation
+    artifacts: module-overview, module-api, module-examples, module-integration
+  - id: features
+    description: Feature documentation
+    artifacts: feature-overview, feature-guide, feature-examples, feature-troubleshooting
+  - id: pages
+    description: Documentation pages
+    artifacts: getting-started, tutorials, how-to-guides, reference, troubleshooting, faq
+
+integration:
+  intake_flow: enabled
+  skill: documentation
+  role: documentor
+  capabilities:
+    - documentation
+    - artifact-docs
+    - api-docs
+    - guides
+    - tutorials
+    - references

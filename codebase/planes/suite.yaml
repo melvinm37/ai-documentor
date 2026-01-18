@@ -1,0 +1,8 @@
+name: Suite Documentation Plane
+id: suite
+description: Documentation for complete product suites and collections
+artifacts:
+  - suite-overview
+  - suite-architecture
+  - suite-integration
+  - suite-deployment

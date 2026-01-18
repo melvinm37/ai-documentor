@@ -1,0 +1,14 @@
+{
+  "name": "ai-documentor-bun-services",
+  "version": "1.0.0",
+  "description": "Bun services for AI Documentor",
+  "main": "index.ts",
+  "type": "module",
+  "scripts": {
+    "dev": "bun run index.ts",
+    "build": "bun build index.ts --outdir dist"
+  },
+  "dependencies": {
+    "elysia": "latest"
+  }
+}

@@ -1,0 +1,8 @@
+name: Feature Documentation Plane
+id: features
+description: Documentation for features, capabilities, and functionality
+artifacts:
+  - feature-overview
+  - feature-guide
+  - feature-examples
+  - feature-troubleshooting

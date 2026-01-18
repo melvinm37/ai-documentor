@@ -1,0 +1,10 @@
+name: Page Documentation Plane
+id: pages
+description: Documentation pages for guides, tutorials, and references
+artifacts:
+  - getting-started
+  - tutorials
+  - how-to-guides
+  - reference
+  - troubleshooting
+  - faq

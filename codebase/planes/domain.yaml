@@ -1,0 +1,15 @@
+name: Documentation Domain
+id: documentation-domain
+description: Documentation artifact planes for comprehensive documentation generation
+scope:
+  - suite
+  - app
+  - modules
+  - features
+  - pages
+planes:
+  - suite
+  - app
+  - modules
+  - features
+  - pages

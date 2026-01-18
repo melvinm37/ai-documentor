@@ -1,0 +1,12 @@
+{
+  "name": "ai-documentor-router",
+  "version": "1.0.0",
+  "description": "Router service for AI Documentor",
+  "main": "router.js",
+  "scripts": {
+    "start": "node router.js"
+  },
+  "dependencies": {
+    "express": "latest"
+  }
+}

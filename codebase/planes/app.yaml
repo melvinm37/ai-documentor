@@ -1,0 +1,9 @@
+name: Application Documentation Plane
+id: app
+description: Documentation for individual applications and services
+artifacts:
+  - app-overview
+  - app-architecture
+  - app-setup
+  - app-usage
+  - app-api
